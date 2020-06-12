@@ -1,0 +1,1 @@
+DEMtoMC is a processing tool to take geodata and create replicas of real-world areas in Minecraft. It can create a Minecraft world with a variety of surfaces, forest and above-ground features. The user has complete control of what the world will look like after it has been generated.
