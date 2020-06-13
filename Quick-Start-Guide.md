@@ -1,21 +1,34 @@
 
 # Inputs
 Below each of the inputs accepted are listed. These input can be provided through the GUI or through the `DEMtoMC.ini` file.
+### Input Types:
+**Raster File:** A grid-based data-set.  
+**Directory:** A normal directory.  
+**Integer:** a whole number.  
+**Decimal:** any real number in decimal form.  
+**Check Box:** a check box, which can be checked or unchecked.  
+**Boolean:** `True` or `False`, although `y`,`yes`,`t`,`1`, and all capitalisations of these, are accepted as `True` and anything else as `False`.  
+**[Minecraft NamespacedId][2]:** the internal Id used in minecraft for an block or item.  
+**List:** a comma separated list, e.g. `oak,spruce,dark_oak`.  
+**Table:** a table of values, editable in the GUI.
+**CSV File:** a csv file of the specified format.
 
 ## Input/Output
-#### [[DEM (Digital Elevation Model) File]] (Raster File, GDAL interpreted format): `file`
+The inputs below are list as follows: **Name (Input Type [where applicable: ,`.ini` file input type]): `variable_name`**.
+
+#### [[DEM (Digital Elevation Model) File]] (Raster File: GDAL interpreted format): `file`
 This is the file that defines the height of each location within the world, and will determine the shape of the land.
 
 #### [[Output Directory]] (Directory): `directory`
-This is where the Minecraft region files will be saved (in [anvil format][1])
+This is where the Minecraft region files will be saved (in [anvil format][1]).
 
-#### [[Classification Raster]] (Raster File, GDAL interpreted format): `classifier_file`
-This is the file that will determine what block will be used at each location. If no file is provided, the 
+#### [[Classification Raster]] (Raster File: GDAL interpreted format): `classifier_file`
+This is the file that will determine what block will be used at each location. If no file is provided, the `top_block` will be used everywhere.
 
-#### [[Features Raster]] (Raster File, GDAL interpreted format): `features_file`
-This is the file that determines where features are located and what blocks will be used. These blocks are placed relative to the `top_block` level
+#### [[Features Raster]] (Raster File: GDAL interpreted format): `features_file`
+This is the file that determines where features are located and what blocks will be used. These blocks are placed relative to the `top_block` level.
 
-#### [[Feature Heights Raster]] (Raster File, GDAL interpreted format): `features_heights_file`
+#### [[Feature Heights Raster]] (Raster File: GDAL interpreted format): `features_heights_file`
 This is the file that determines how tall each feature is.
 
 ## Settings
@@ -29,7 +42,7 @@ This input determines how contracted (or expanded, if the scale is less than 1) 
 Should Vertical AutoScale be used?
 
 #### [[Water Level]] (Float): `water_level`
-Sets the DEM height below which water should be added instead of the other blocks
+Sets the DEM height below which water should be added instead of the other blocks.
 
 #### [[Baseline Height]] (Integer): `baseline_height`
 How far above the bottom of the Minecraft world the zero point on the DEM should be.
@@ -41,7 +54,7 @@ The block to be used for the majority of blocks, excluding the top block at each
 The block to be used for the highest y value at each (x,z) location.
 
 #### [[Use Half Blocks]] (Boolean): `use_half_blocks`
-Whether slabs should be used to increase the precision with which the DEM is replicated
+Whether slabs should be used to increase the precision with which the DEM is replicated.
 
 #### [[Half Block:]] (Minecraft NamespacedId): `half_block_name`
 The slab to be used if half blocks are enabled.
@@ -57,20 +70,24 @@ Determines how often a tree is planted. At each (x,z) location there is a 1/`for
 Determines whether the large variants of spruce and jungle trees is used.
 
 #### [[Large Tree Frequency]] (Integer): `large_tree_freq`
-Determines how often a normal spruce or jungle tree is replaced with a large one
+Determines how often a normal spruce or jungle tree is replaced with a large one.
 
-#### [[Tree Type(s)]] (List): `tree_types`
-This lists the allowed tree types to be used in creating a forest. If left blank, `oak` is used.
+#### [[Tree Type(s)]] (List: Minecraft NamespacedIds): `tree_types`
+This lists the allowed tree types to be used in creating a forest. Each list item should be the minecraft. If left blank, `oak` is used.
 
-### [[Classifier Raster Dictionary]] (Table, CSV File): `classifier_dict_file`
+### Dictionary Files
 This 'dictionary' tells the script how the input raster should be interpreted. Below is an example of an appropriate file, with the Id stored in the raster in the first column and the desired block's Minecraft namespacedId in the second.
 
     1,stone
     2,grass_block
     3,gray_concrete
 
-### [[Features Raster Dictionary]] (Table, CSV File): `features_dict_file`
-As with the Classifier Raster Dictionary.
+#### [[Classifier Raster Dictionary]] (Table, CSV File): `classifier_dict_file`
+This dictionary determines how the classifier raster is interpreted.
+
+#### [[Features Raster Dictionary]] (Table, CSV File): `features_dict_file`
+This dictionary determines how the features raster is interpreted.
 
 
 [1]: https://minecraft.gamepedia.com/Anvil_file_format
+[2]: https://minecraft.gamepedia.com/Namespaced_ID
