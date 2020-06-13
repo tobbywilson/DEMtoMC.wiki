@@ -1,0 +1,76 @@
+
+# Inputs
+Below each of the inputs accepted are listed. These input can be provided through the GUI or through the `DEMtoMC.ini` file.
+
+## Input/Output
+#### [[DEM (Digital Elevation Model) File]] (Raster File, GDAL interpreted format): `file`
+This is the file that defines the height of each location within the world, and will determine the shape of the land.
+
+#### [[Output Directory]] (Directory): `directory`
+This is where the Minecraft region files will be saved (in [anvil format][1])
+
+#### [[Classification Raster]] (Raster File, GDAL interpreted format): `classifier_file`
+This is the file that will determine what block will be used at each location. If no file is provided, the 
+
+#### [[Features Raster]] (Raster File, GDAL interpreted format): `features_file`
+This is the file that determines where features are located and what blocks will be used. These blocks are placed relative to the `top_block` level
+
+#### [[Feature Heights Raster]] (Raster File, GDAL interpreted format): `features_heights_file`
+This is the file that determines how tall each feature is.
+
+## Settings
+#### [[Horizontal Scale]] (Integer): `scale_h`
+This input determines how contracted the world is in the horizontal (x and z) directions. If the user enters 2, the world will have half the number of blocks in the x and z directions as the input DEM has grid locations.
+
+#### [[Vertical Scale]] (Decimal): `scale_v`
+This input determines how contracted (or expanded, if the scale is less than 1) the vertical direction should be. 
+
+#### [[Vertical AutoScale]] (Checkbox, Boolean): `auto_scale`
+Should Vertical AutoScale be used?
+
+#### [[Water Level]] (Float): `water_level`
+Sets the DEM height below which water should be added instead of the other blocks
+
+#### [[Baseline Height]] (Integer): `baseline_height`
+How far above the bottom of the Minecraft world the zero point on the DEM should be.
+
+#### [[Main Block]] (Minecraft NamespacedId): block_name
+The block to be used for the majority of blocks, excluding the top block at each (x,z) location.
+
+#### [[Top Block]] (Minecraft NamespacedId): `top_block_name`
+The block to be used for the highest y value at each (x,z) location.
+
+#### [[Use Half Blocks]] (Boolean): `use_half_blocks`
+Whether slabs should be used to increase the precision with which the DEM is replicated
+
+#### [[Half Block:]] (Minecraft NamespacedId): `half_block_name`
+The slab to be used if half blocks are enabled.
+
+### Forest
+#### [[Add Forest]] (Check Box, Boolean): `use_forest`
+Should forest (initially in the form of saplings) be planted.
+
+#### [[Forest Frequency]] (Integer): `forest_freq`
+Determines how often a tree is planted. At each (x,z) location there is a 1/`forest_freq` chance that a tree will be generated.
+
+#### [[Use Large Trees]] (Integer): `use_large_trees`
+Determines whether the large variants of spruce and jungle trees is used.
+
+#### [[Large Tree Frequency]] (Integer): `large_tree_freq`
+Determines how often a normal spruce or jungle tree is replaced with a large one
+
+#### [[Tree Type(s)]] (List): `tree_types`
+This lists the allowed tree types to be used in creating a forest. If left blank, `oak` is used.
+
+### [[Classifier Raster Dictionary]] (Table, CSV File): `classifier_dict_file`
+This 'dictionary' tells the script how the input raster should be interpreted. Below is an example of an appropriate file, with the Id stored in the raster in the first column and the desired block's Minecraft namespacedId in the second.
+
+    1,stone
+    2,grass_block
+    3,gray_concrete
+
+### [[Features Raster Dictionary]] (Table, CSV File): `features_dict_file`
+As with the Classifier Raster Dictionary.
+
+
+[1]: https://minecraft.gamepedia.com/Anvil_file_format
