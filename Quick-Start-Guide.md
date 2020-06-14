@@ -47,7 +47,7 @@ Sets the DEM height below which water should be added instead of the other block
 #### [[Baseline Height]] (Integer): `baseline_height`
 How far above the bottom of the Minecraft world the zero point on the DEM should be.
 
-#### [[Main Block]] (Minecraft NamespacedId): block_name
+#### [[Main Block]] (Minecraft NamespacedId): `block_name`
 The block to be used for the majority of blocks, excluding the top block at each (x,z) location.
 
 #### [[Top Block]] (Minecraft NamespacedId): `top_block_name`
