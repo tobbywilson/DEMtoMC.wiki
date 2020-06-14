@@ -53,7 +53,7 @@ The block to be used for the majority of blocks, excluding the top block at each
 #### [[Top Block]] (Minecraft NamespacedId): `top_block_name`
 The block to be used for the highest y value at each (x,z) location.
 
-#### [[Use Half Blocks]] (Boolean): `use_half_blocks`
+#### [[Use Half Blocks]] (Check Box, Boolean): `use_half_blocks`
 Whether slabs should be used to increase the precision with which the DEM is replicated.
 
 #### [[Half Block:]] (Minecraft NamespacedId): `half_block_name`
