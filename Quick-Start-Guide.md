@@ -75,6 +75,9 @@ Determines how often a normal spruce or jungle tree is replaced with a large one
 #### [[Tree Type(s)]] (List: Minecraft NamespacedIds): `tree_types`
 This lists the allowed tree types to be used in creating a forest. Each list item should be the minecraft. If left blank, `oak` is used.
 
+#### [[Forest Density Raster]] (Raster File: GDAL interpreted format): `forest_period_file`  
+This file determines how likely it is that a tree will be planted at a particular (x,z) location. The probability is the inverse of the value of the raster cell at that particular location, with any number less than or equal to 0 being considered as no trees, but the probability decreases as the value increases.
+
 ### Dictionary Files
 This 'dictionary' tells the script how the input raster should be interpreted. Below is an example of an appropriate file, with the Id stored in the raster in the first column and the desired block's Minecraft namespacedId in the second.
 
