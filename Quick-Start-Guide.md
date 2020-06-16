@@ -10,7 +10,7 @@ Below each of the inputs accepted are listed. These input can be provided throug
 **Boolean:** `True` or `False`, although `y`,`yes`,`t`,`1`, and all capitalisations of these, are accepted as `True` and anything else as `False`.  
 **[Minecraft NamespacedId][2]:** the internal Id used in minecraft for an block or item.  
 **List:** a comma separated list, e.g. `oak,spruce,dark_oak`.  
-**Table:** a table of values, editable in the GUI.
+**Table:** a table of values, editable in the GUI.  
 **CSV File:** a csv file of the specified format.
 
 ## Input/Output
