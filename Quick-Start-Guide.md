@@ -1,3 +1,22 @@
+# Before starting
+
+In a terminal interface, change directory to the location of the DEMtoMC files (you will require `DEMtoMC.py`, along with the three `.blocks` files in the same directory. All other files are recommended, but not necessary).
+
+DEMtoMC requires several python packages that are not included in the standard library. This means you will need to install them. To do this you can run the command `pip install -r requirements.txt`. **Note:** GDAL does not install through pip on windows (at time of writing), so it is recommended to download the `.whl` file from here: [[https://www.lfd.uci.edu/~gohlke/pythonlibs/#gdal]] and use `pip install <path>/<to>/<file>/<.whl file name>.whl`
+
+If you wish to install the packages individually, the required packages are:
+- numpy
+- pandas
+- PySide2
+- anvil-parser
+- GDAL
+
+
+# Starting
+In the terminal interface run `python DEMtoMC.py`. This will automatically open the GUI.
+
+Optionally, the GUI can be initialised with a set of settings using `python DEMtoMC.py --config <.ini section>`, or can be run completely without a GUI using `python DEMtoMC.py --nogui --config <.ini section>`. To run without a GUI, all settings will need to be set in the `DEMtoMC.ini` file. If the `--config` option is not used, the `DEFAULT` sectio nof the `.ini` file will be used. The `.ini` file is generated on start up if none is found, with a `DEFAULT` section that has all appropriate settings needed. It is recommended to leave the default section as is, and create new sections as necessary. Each section should start with the header `[[<section name>]]`. This name can then be used to use those settings through the command line, or when loading settings in the GUI.
+
 
 # Inputs
 Below each of the inputs accepted are listed. These input can be provided through the GUI or through the `DEMtoMC.ini` file.
