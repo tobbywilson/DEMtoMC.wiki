@@ -17,6 +17,12 @@ In the terminal interface run `python DEMtoMC.py`. This will automatically open 
 
 Optionally, the GUI can be initialised with a set of settings using `python DEMtoMC.py --config <.ini section>`, or can be run completely without a GUI using `python DEMtoMC.py --nogui --config <.ini section>`. To run without a GUI, all settings will need to be set in the `DEMtoMC.ini` file. If the `--config` option is not used, the `DEFAULT` sectio nof the `.ini` file will be used. The `.ini` file is generated on start up if none is found, with a `DEFAULT` section that has all appropriate settings needed. It is recommended to leave the default section as is, and create new sections as necessary. Each section should start with the header `[[<section name>]]`. This name can then be used to use those settings through the command line, or when loading settings in the GUI.
 
+#Input Data
+The input data for DEMtoMC is, on the most part, "Raster" images. These are a grid of pixels that contain a numerical value. There are a couple of essential requirements for these rasters:
+- All rasters must have the same dimensions. That is if the underlying DEM is 2000x1000 pixels, all other rasters must also be 2000x1000 pixels.
+- All rasters must be "single band". That is each pixel should contain a single value, rather than having a value for several colours, for instance.
+
+The format of these rasters is not as constrained due to the power of GDAL, which DEMtoMC uses to interpret the raster files.
 
 # Inputs
 Below each of the inputs accepted are listed. These input can be provided through the GUI or through the `DEMtoMC.ini` file.
